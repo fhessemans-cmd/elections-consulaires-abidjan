@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voter le 31 mai — Guide complet – EFCI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1b2a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Segoe UI',Arial,sans-serif;padding:1.2rem;gap:0.9rem}
+
+/* ── PHONE FRAME ── */
+.phone{width:320px;height:630px;border-radius:44px;background:#111;border:8px solid #1e1e1e;position:relative;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.7);flex-shrink:0}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#111;border-radius:0 0 18px 18px;z-index:20}
+.screen{width:100%;height:100%;position:relative;overflow:hidden;background:#fff}
+.prog{position:absolute;top:0;left:0;height:3.5px;background:rgba(255,255,255,0.92);z-index:15;transition:width 0.1s linear}
+
+/* ── SLIDES ── */
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.4rem 1.4rem 1.5rem;opacity:0;transition:opacity 0.4s ease;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto}
+.pill{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;padding:4px 13px;border-radius:20px;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap}
+.pill-blue{background:#003189;color:#fff}
+.pill-green{background:#2e7d32;color:#fff}
+.pill-orange{background:#b85c00;color:#fff}
+.pill-red{background:#c62828;color:#fff}
+
+/* shared components */
+.step-num{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:0.9rem;flex-shrink:0}
+.sn-blue{background:#003189;color:#fff}
+.sn-green{background:#2e7d32;color:#fff}
+.sn-orange{background:#b85c00;color:#fff}
+h2{font-size:16.5px;font-weight:800;text-align:center;line-height:1.28;margin-bottom:0.5rem}
+h2.blue{color:#003189}
+h2.green{color:#2e7d32}
+h2.orange{color:#b85c00}
+h2.red{color:#c62828}
+.sub-p{color:#555;font-size:12.5px;text-align:center;line-height:1.5}
+
+.url-card{width:100%;background:#f0f4ff;border:2px solid #003189;border-radius:12px;padding:0.8rem 1rem;text-align:center;margin-top:0.7rem}
+.url-card.green{background:#f1f8e9;border-color:#2e7d32}
+.url-card.orange{background:#fff8f0;border-color:#b85c00}
+.url-card .uc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px;color:#555}
+.url-card a{font-size:11px;font-weight:800;word-break:break-all;text-decoration:underline;line-height:1.5;display:block}
+.url-card a.blue{color:#003189}
+.url-card a.green{color:#2e7d32}
+.url-card a.orange{color:#b85c00}
+.url-card .tap{color:#888;font-size:10px;margin-top:4px}
+
+.note-box{width:100%;border-radius:10px;padding:0.6rem 0.85rem;margin-top:0.6rem;text-align:center}
+.note-box p{font-size:11.5px;line-height:1.45}
+.note-yellow{background:#fff8e1;border:1.5px solid #ffc107}
+.note-yellow p{color:#555}
+.note-blue{background:#e3f2fd;border:1.5px solid #1565c0}
+.note-blue p{color:#1565c0}
+.note-green{background:#e8f5e9;border:1.5px solid #2e7d32}
+.note-green p{color:#2e7d32}
+.note-red{background:#ffebee;border:1.5px solid #c62828}
+.note-red p{color:#c62828}
+
+/* ── SLIDE 1 – Accroche ── */
+.s1{background:#003189}
+.tricolor{display:flex;width:100%;height:5px;border-radius:3px;overflow:hidden;margin-bottom:1.4rem}
+.tricolor span{flex:1}
+.t-bl{background:#002395}.t-wh{background:#fff}.t-rd{background:#ED2939}
+.badge-urgence{background:rgba(237,41,57,0.9);color:#fff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:1.2rem}
+.s1 h1{color:#fff;font-size:21px;font-weight:900;text-align:center;line-height:1.22;margin-bottom:0.8rem}
+.s1 .sub{color:rgba(255,255,255,0.78);font-size:12.5px;text-align:center;line-height:1.5}
+.deadline-box{width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:0.85rem 1.2rem;text-align:center;margin-top:1.1rem}
+.deadline-box .dl-l{color:rgba(255,255,255,0.65);font-size:11px;text-transform:uppercase;letter-spacing:0.09em}
+.deadline-box .dl-d{color:#fff;font-size:23px;font-weight:900;margin-top:2px}
+.two-actions{width:100%;display:flex;gap:8px;margin-top:1rem}
+.action-pill{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);border-radius:10px;padding:0.65rem 0.4rem;text-align:center}
+.action-pill .ap-icon{font-size:20px;display:block;margin-bottom:3px}
+.action-pill .ap-text{color:#fff;font-size:10.5px;font-weight:700;line-height:1.3}
+
+/* ── SLIDE 2 – Bifurcation ── */
+.bifur-title{color:#003189;font-size:17px;font-weight:900;text-align:center;margin-bottom:0.9rem;line-height:1.25}
+.bifur-box{width:100%;border-radius:13px;padding:0.8rem 1rem;margin-bottom:0.6rem;display:flex;align-items:center;gap:10px}
+.bifur-a{background:#e8f5e9;border:2px solid #2e7d32}
+.bifur-b{background:#fff8f0;border:2px solid #b85c00}
+.bifur-icon{font-size:26px;flex-shrink:0}
+.bifur-text{}
+.bifur-text .bt-head{font-size:13px;font-weight:800}
+.bifur-a .bt-head{color:#2e7d32}
+.bifur-b .bt-head{color:#b85c00}
+.bifur-text .bt-sub{font-size:11px;color:#666;margin-top:2px;line-height:1.35}
+.bifur-arrow{color:#003189;font-size:11px;font-weight:700;flex-shrink:0;margin-left:auto}
+
+/* ── SLIDE 3 – Vérifier ── */
+.fc-btn{background:#0050A0;color:#fff;border-radius:11px;padding:0.7rem 1rem;width:100%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.6rem}
+.fc-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:0.5rem;justify-content:center}
+.fc-chip{background:#e8eeff;color:#003189;font-size:10px;font-weight:600;padding:3px 8px;border-radius:5px}
+.or-sep{text-align:center;font-size:11px;color:#aaa;margin:0.3rem 0}
+.sp-btn-sm{background:#fff;color:#003189;border:1.5px solid #003189;border-radius:10px;padding:0.55rem 1rem;width:100%;font-size:11.5px;font-weight:600;text-align:center}
+.commune-row{width:100%;margin-top:0.7rem}
+.com-label{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px}
+.com-input{width:100%;border:2.5px solid #003189;border-radius:10px;padding:0.65rem 1rem;font-size:17px;font-weight:900;color:#003189;background:#f0f4ff;display:flex;align-items:center;justify-content:space-between}
+.cursor{width:2px;height:18px;background:#003189;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── SLIDE 4 – Attestation ── */
+.check-circle{width:58px;height:58px;background:#e8f5e9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:0.8rem;flex-shrink:0}
+.attest-card{width:100%;background:#f8fffe;border:1.5px solid #4CAF50;border-radius:12px;padding:0.75rem 1rem;margin-top:0.6rem}
+.att-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid #e0f2f1}
+.att-row:last-child{border-bottom:none}
+.att-l{font-size:11px;color:#888}
+.att-v{font-size:12px;font-weight:700;color:#003189}
+.dl-btn{width:100%;background:#4CAF50;color:#fff;border-radius:10px;padding:0.6rem;font-size:12.5px;font-weight:700;text-align:center;margin-top:0.7rem}
+.nne-note{width:100%;margin-top:0.65rem;background:#fffde7;border:1.5px solid #ffc107;border-radius:10px;padding:0.55rem 0.85rem;text-align:center}
+.nne-note p{font-size:11px;color:#555;line-height:1.4}
+
+/* ── SLIDE 5 – Documents ── */
+.doc-item{display:flex;align-items:flex-start;gap:9px;background:#fffaf5;border:1.5px solid #ffe0b2;border-radius:11px;padding:0.65rem 0.85rem;margin-bottom:0.45rem;width:100%}
+.doc-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.doc-name{font-size:12.5px;font-weight:700;color:#333}
+.doc-detail{font-size:10.5px;color:#888;margin-top:2px;line-height:1.35}
+
+/* ── SLIDE 6 – En ligne ── */
+.steps-list{width:100%;margin-top:0.65rem}
+.step-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:0.5px solid #eee}
+.step-item:last-child{border-bottom:none}
+.snum{width:20px;height:20px;background:#b85c00;color:#fff;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.stext{font-size:11.5px;color:#444;line-height:1.4}
+.stext strong{color:#b85c00}
+
+/* ── SLIDE 7 – Consulat ── */
+.map-card{width:100%;background:#f5f5f5;border-radius:12px;padding:0.75rem 0.9rem;margin-top:0.55rem;border:1.5px solid #ddd}
+.mc-name{font-size:13px;font-weight:700;color:#333}
+.mc-addr{font-size:11.5px;color:#666;margin-top:3px;line-height:1.4}
+.doc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.65rem}
+.doc-chip{background:#fff3e0;color:#e65100;font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:20px;border:1px solid #ffe0b2}
+
+/* ── SLIDE 8 – Coordonnées ── */
+.warn-icon{font-size:36px;margin-bottom:0.7rem}
+.coord-card{width:100%;background:#fff8f0;border:2px solid #ff9800;border-radius:12px;padding:0.8rem 1rem;margin-top:0.45rem}
+.coord-row{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #ffe0b2;border-radius:9px;padding:0.55rem 0.7rem;margin-bottom:0.4rem}
+.coord-row:last-child{margin-bottom:0}
+.coord-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.coord-name{font-size:12px;font-weight:700;color:#333}
+.coord-sub{font-size:10.5px;color:#888;margin-top:2px;line-height:1.3}
+
+/* ── CONTROLS ── */
+.controls{display:flex;align-items:center;gap:10px}
+.ctrl{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:7px 17px;font-size:13px;cursor:pointer;color:#fff;transition:background 0.15s}
+.ctrl:hover{background:rgba(255,255,255,0.2)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.2s}
+.dot.active{background:#fff;width:18px;border-radius:4px}
+.hint{color:rgba(255,255,255,0.35);font-size:10px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+    <div class="prog" id="prog"></div>
+
+    <!-- ════════════════════════════════ SLIDE 1 ════ -->
+    <div class="slide s1 active" id="s0">
+      <div class="tricolor"><span class="t-bl"></span><span class="t-wh"></span><span class="t-rd"></span></div>
+      <div class="badge-urgence">⏰ Date limite : 24 avril 2026</div>
+      <h1>Pouvez-vous voter le 31 mai ?</h1>
+      <p class="sub">Il faut être inscrit sur la liste électorale consulaire d'Abidjan.<br>Ce guide vous explique tout en 2 minutes.</p>
+      <div class="deadline-box">
+        <div class="dl-l">Inscrivez-vous avant le</div>
+        <div class="dl-d">24 avril 2026</div>
+      </div>
+      <div class="two-actions">
+        <div class="action-pill"><span class="ap-icon">✅</span><div class="ap-text">Je suis déjà inscrit → vérifier</div></div>
+        <div class="action-pill"><span class="ap-icon">📝</span><div class="ap-text">Je ne suis pas encore inscrit</div></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 2 ════ -->
+    <div class="slide" id="s1" style="background:#fff">
+      <div class="pill pill-blue">Quelle est votre situation ?</div>
+      <div class="bifur-title" style="margin-top:0.5rem">Deux parcours selon votre situation</div>
+      <div class="bifur-box bifur-a">
+        <div class="bifur-icon">✅</div>
+        <div class="bifur-text">
+          <div class="bt-head">J'ai déjà voté en France ou à l'étranger</div>
+          <div class="bt-sub">→ Vérifiez que vous êtes bien inscrit sur la liste d'Abidjan (slides suivants)</div>
+        </div>
+      </div>
+      <div class="bifur-box bifur-b">
+        <div class="bifur-icon">📝</div>
+        <div class="bifur-text">
+          <div class="bt-head">Je n'ai jamais voté depuis l'étranger</div>
+          <div class="bt-sub">→ Inscrivez-vous avant le 24 avril — en ligne ou au consulat</div>
+        </div>
+      </div>
+      <div class="note-box note-yellow">
+        <p>💡 Même si vous avez voté par le passé, un déménagement peut entraîner une radiation automatique. Vérifiez dans tous les cas.</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 3 ════ -->
+    <div class="slide" id="s2" style="background:#fff">
+      <div class="pill pill-green">✅ Parcours 1 — Vérifier</div>
+      <div class="step-num sn-green" style="margin-top:0.5rem">1</div>
+      <h2 class="green">Accédez au service de vérification</h2>
+      <div class="url-card green">
+        <div class="uc-label">🌐 Tapez ou appuyez sur ce lien</div>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R51788" target="_blank" class="green">
+          service-public.gouv.fr<br>/particuliers/vosdroits/R51788
+        </a>
+        <div class="tap">👆 Appuyez ici pour ouvrir directement</div>
+      </div>
+      <div class="fc-btn" style="margin-top:0.65rem"><span>🔵</span> Connectez-vous avec FranceConnect</div>
+      <div class="fc-chips">
+        <span class="fc-chip">Impôts</span><span class="fc-chip">Ameli</span><span class="fc-chip">La Poste</span><span class="fc-chip">MSA</span>
+      </div>
+      <div class="commune-row">
+        <div class="com-label">Commune de vote — tapez :</div>
+        <div class="com-input"><span>ABIDJAN</span><div class="cursor"></div></div>
+      </div>
+      <div class="note-box note-yellow" style="margin-top:0.5rem">
+        <p>⚠️ Tapez <strong>ABIDJAN</strong> — pas votre quartier, même si vous habitez ailleurs en Côte d'Ivoire</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 4 ════ -->
+    <div class="slide" id="s3" style="background:#fff">
+      <div class="pill pill-green">✅ Parcours 1 — Résultat</div>
+      <div class="check-circle">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="15" stroke="#4CAF50" stroke-width="2"/>
+          <polyline points="8,17 13,22 24,11" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="green">Vous êtes inscrit(e) !</h2>
+      <p class="sub">Vos informations s'affichent — téléchargez votre attestation</p>
+      <div class="attest-card">
+        <div class="att-row"><span class="att-l">Nom</span><span class="att-v">DUPONT Marie</span></div>
+        <div class="att-row"><span class="att-l">Commune</span><span class="att-v">Abidjan (CIV)</span></div>
+        <div class="att-row"><span class="att-l">N° Nat. Électeur (NNE)</span><span class="att-v">XA 123 456 78</span></div>
+        <div class="dl-btn">⬇ Télécharger l'attestation</div>
+      </div>
+      <div class="nne-note">
+        <p>📌 Notez votre <strong>NNE</strong> — il est obligatoire pour donner une procuration</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 5 ════ -->
+    <div class="slide" id="s4" style="background:#fff">
+      <div class="pill pill-orange">📝 Parcours 2 — S'inscrire</div>
+      <div class="step-num sn-orange" style="margin-top:0.5rem">📄</div>
+      <h2 class="orange">Préparez ces 3 documents</h2>
+      <p class="sub" style="margin-bottom:0.7rem">Pour la démarche en ligne ou au consulat</p>
+      <div class="doc-item">
+        <div class="doc-icon">🪪</div>
+        <div>
+          <div class="doc-name">Carte d'identité ou Passeport français</div>
+          <div class="doc-detail">Valide — ou périmé depuis moins de 2 ans</div>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">📸</div>
+        <div>
+          <div class="doc-name">Photo d'identité récente</div>
+          <div class="doc-detail">Datant de moins de 6 mois</div>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon">🏠</div>
+        <div>
+          <div class="doc-name">Justificatif de résidence</div>
+          <div class="doc-detail">Facture d'eau ou d'électricité, contrat de location...</div>
+        </div>
+      </div>
+      <div class="note-box note-yellow" style="margin-top:0.5rem">
+        <p>💡 En ligne : prenez des <strong>photos claires</strong> de ces 3 documents avec votre téléphone avant de commencer</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 6 ════ -->
+    <div class="slide" id="s5" style="background:#fff">
+      <div class="pill pill-orange">📝 Option A — En ligne</div>
+      <div class="step-num sn-orange" style="margin-top:0.5rem">💻</div>
+      <h2 class="orange">Inscription depuis votre téléphone</h2>
+      <div class="url-card orange">
+        <div class="uc-label">🌐 Tapez ou appuyez sur ce lien</div>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R43248" target="_blank" class="orange">
+          service-public.gouv.fr<br>/particuliers/vosdroits/R43248
+        </a>
+        <div class="tap">👆 Appuyez ici pour ouvrir directement</div>
+      </div>
+      <div class="steps-list">
+        <div class="step-item"><div class="snum">1</div><div class="stext">Connectez-vous via FranceConnect (impôts, Ameli, La Poste…)</div></div>
+        <div class="step-item"><div class="snum">2</div><div class="stext">Remplissez le formulaire d'inscription consulaire</div></div>
+        <div class="step-item"><div class="snum">3</div><div class="stext">Cochez <strong>OUI</strong> à la question sur la liste électorale consulaire</div></div>
+        <div class="step-item"><div class="snum">4</div><div class="stext">Joignez les photos de vos 3 documents</div></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 7 ════ -->
+    <div class="slide" id="s6" style="background:#fff">
+      <div class="pill pill-orange">📝 Option B — Au consulat</div>
+      <div class="step-num sn-orange" style="margin-top:0.5rem">🏛️</div>
+      <h2 class="orange">Présentez-vous au consulat</h2>
+      <p class="sub">Apportez vos 3 documents originaux</p>
+      <div class="map-card">
+        <div class="mc-name">Consulat général de France à Abidjan</div>
+        <div class="mc-addr">📍 Cocody — Avenue Lamblin<br>Service d'administration des Français</div>
+      </div>
+      <div class="doc-chips">
+        <span class="doc-chip">🪪 CNI / Passeport</span>
+        <span class="doc-chip">📸 Photo d'identité</span>
+        <span class="doc-chip">🏠 Justif. résidence</span>
+      </div>
+      <div class="url-card" style="margin-top:0.65rem;background:#f5f5f5;border-color:#999">
+        <div class="uc-label">🌐 Horaires et infos pratiques</div>
+        <a href="https://ci.diplomatie.gouv.fr/presence-francaise/consulat-abidjan" target="_blank" style="color:#333;font-size:11px">
+          ci.diplomatie.gouv.fr → Consulat Abidjan
+        </a>
+        <div class="tap">👆 Vérifiez les horaires avant de vous déplacer</div>
+      </div>
+      <div class="note-box note-yellow" style="margin-top:0.5rem">
+        <p>⏰ À faire avant le <strong>24 avril 2026</strong></p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════ SLIDE 8 ════ -->
+    <div class="slide" id="s7" style="background:#fff">
+      <div class="pill pill-red">⚠️ Indispensable pour voter sur internet</div>
+      <div class="warn-icon" style="margin-top:0.3rem">⚠️</div>
+      <h2 class="red">Vérifiez votre email et votre téléphone</h2>
+      <p class="sub">Pour voter sur internet (22-27 mai), vous recevrez vos codes par :</p>
+      <div class="coord-card">
+        <div class="coord-row">
+          <div class="coord-icon">📧</div>
+          <div>
+            <div class="coord-name">Votre identifiant de connexion → par Email</div>
+            <div class="coord-sub">Votre adresse email doit être correcte et active</div>
+          </div>
+        </div>
+        <div class="coord-row">
+          <div class="coord-icon">📱</div>
+          <div>
+            <div class="coord-name">Votre mot de passe de vote → par SMS</div>
+            <div class="coord-sub">Votre numéro de téléphone doit être à jour</div>
+          </div>
+        </div>
+      </div>
+      <div class="url-card" style="margin-top:0.65rem;background:#ffebee;border-color:#c62828">
+        <div class="uc-label" style="color:#555">🌐 Mettez à jour vos coordonnées ici</div>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R43249" target="_blank" style="color:#c62828;font-size:11px">
+          service-public.gouv.fr<br>/particuliers/vosdroits/R43249
+        </a>
+        <div class="tap">👆 Actualisation du Registre — FranceConnect</div>
+      </div>
+      <div class="note-box note-red" style="margin-top:0.55rem">
+        <p>Sans coordonnées à jour, aucun code ne vous sera envoyé et vous ne pourrez pas voter en ligne</p>
+      </div>
+    </div>
+
+  </div><!-- end screen -->
+</div><!-- end phone -->
+
+<div class="dots" id="dots"></div>
+<div class="controls">
+  <button class="ctrl" id="prev">← Préc.</button>
+  <button class="ctrl" id="play">⏸ Pause</button>
+  <button class="ctrl" id="next">Suiv. →</button>
+</div>
+<div class="hint">Ouvrez en plein écran · Enregistrez l'écran · Partagez sur WhatsApp</div>
+
+<script>
+const N=8, DUR=6000;
+let cur=0, playing=true, elapsed=0, tick=null;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prog = document.getElementById('prog');
+const dotsEl = document.getElementById('dots');
+const playBtn = document.getElementById('play');
+const dots = [];
+
+for(let i=0;i<N;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0 ? ' active' : '');
+  d.onclick = () => go(i);
+  dotsEl.appendChild(d);
+  dots.push(d);
+}
+
+function go(n, reset=true){
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + N) % N;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  if(reset){ elapsed = 0; upd(); }
+}
+
+function upd(){ prog.style.width = (elapsed / DUR * 100) + '%'; }
+
+tick = setInterval(() => {
+  if(!playing) return;
+  elapsed += 50; upd();
+  if(elapsed >= DUR){ elapsed = 0; go((cur+1) % N, false); }
+}, 50);
+
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+playBtn.onclick = () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+};
+</script>
+</body>
+</html>
